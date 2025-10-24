@@ -1,5 +1,5 @@
 import formsPlugin from '@tailwindcss/forms';
-import defaultTheme from 'tailwindcss/defaultTheme';
+import defaultTheme from 'tailwindcss/defaultTheme.js'; // <-- .js ditambahkan di sini
 
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -113,3 +113,4 @@ export default {
     formsPlugin, // Plugin untuk styling form
   ],
 };
+

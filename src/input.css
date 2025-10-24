@@ -1,10 +1,170 @@
 /* Mengimpor Google Fonts (HARUS di paling atas) */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap')
+layer(base);
 
 /* Mengimpor layer dasar Tailwind */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@config '../tailwind.config.js';
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@utility btn {
+  /* Komponen Tombol (Button) */
+  @apply inline-flex items-center justify-center px-5 py-3;
+  @apply font-semibold text-center tracking-wide;
+  @apply rounded-md shadow-xs;
+  @apply transition-all duration-200 ease-in-out;
+  @apply focus:outline-hidden focus:ring-2 focus:ring-offset-2;
+  @apply dark:focus:ring-offset-base-100-dark;
+}
+@utility btn-primary {
+  @apply bg-primary text-primary-content;
+  @apply hover:bg-primary/90 dark:hover:bg-primary-dark/90; /* Sintaks v3 */
+  @apply focus:ring-primary dark:focus:ring-primary-dark;
+}
+@utility btn-secondary {
+  @apply bg-secondary text-secondary-content;
+  @apply hover:bg-secondary/90 dark:hover:bg-secondary-dark/90;
+  @apply focus:ring-secondary dark:focus:ring-secondary-dark;
+}
+@utility btn-outline {
+  @apply bg-transparent border border-primary text-primary;
+  @apply hover:bg-primary hover:text-primary-content;
+  @apply dark:border-primary-dark dark:text-primary-dark;
+  @apply dark:hover:bg-primary-dark dark:hover:text-primary-content;
+  @apply focus:ring-primary dark:focus:ring-primary-dark;
+}
+@utility btn-outline-white {
+  @apply bg-transparent border border-white text-white;
+  @apply hover:bg-white hover:text-base-content;
+  @apply focus:ring-white;
+}
+@utility btn-ghost {
+  @apply bg-transparent text-base-content dark:text-base-content-dark;
+  @apply hover:bg-base-200 dark:hover:bg-base-200-dark;
+  @apply focus:ring-primary dark:focus:ring-primary-dark;
+}
+@utility btn-icon {
+  @apply p-2 rounded-full;
+}
+@utility card {
+  /* Komponen Card */
+  @apply bg-base-100 dark:bg-base-200-dark;
+  @apply rounded-lg shadow-lg overflow-hidden;
+  @apply transition-all duration-300;
+}
+@utility card-body {
+  @apply p-6;
+}
+@utility card-title {
+  @apply text-xl font-serif font-bold mb-2;
+}
+@utility badge {
+  /* Komponen Badge */
+  @apply inline-block px-3 py-1 text-xs font-semibold rounded-full;
+}
+@utility badge-primary {
+  @apply bg-primary/20 text-primary-dark dark:bg-primary-dark/30 dark:text-primary-dark;
+}
+@utility badge-accent {
+  @apply bg-accent text-accent-content;
+}
+@utility modal-backdrop {
+  /* Komponen Modal (untuk Alpine.js) */
+  @apply fixed inset-0 z-40 bg-black/50 backdrop-blur-xs; /* Sintaks v3 */
+}
+@utility modal-box {
+  @apply fixed z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2;
+  @apply w-11/12 max-w-lg p-6;
+  @apply bg-base-100 dark:bg-base-200-dark rounded-lg shadow-xl;
+}
+@utility dropdown-content {
+  /* Komponen Dropdown (untuk Alpine.js) */
+  @apply absolute right-0 mt-2 w-56;
+  @apply bg-base-100 dark:bg-base-200-dark rounded-md shadow-lg;
+  @apply ring-1 ring-black ring-opacity-5;
+  @apply z-30;
+}
+@utility dropdown-item {
+  @apply block w-full px-4 py-2 text-sm text-left;
+  @apply text-base-content dark:text-base-content-dark;
+  @apply hover:bg-base-200 dark:hover:bg-base-300-dark;
+}
+@utility form-input {
+  /* ---------------------------------
+   Kustomisasi Elemen Form
+  ---------------------------------
+  */
+
+  /* Input Teks, Email, Search, Password, dll. */
+  @apply w-full px-4 py-2;
+  @apply bg-base-200/50 dark:bg-base-300-dark/50;
+  @apply border border-base-300 dark:border-base-300-dark;
+  @apply rounded-md shadow-xs;
+  @apply text-base-content dark:text-base-content-dark;
+  @apply placeholder:text-base-content-secondary/70 dark:placeholder:text-base-content-secondary-dark/70;
+  @apply transition duration-200 ease-in-out;
+  @apply focus:border-primary dark:focus:border-primary-dark;
+  @apply focus:ring-2 focus:ring-primary/50 dark:focus:ring-primary-dark/50;
+}
+@utility form-select {
+  /* Select Box */
+  @apply form-input;
+  @apply pr-10; /* Ruang untuk ikon panah */
+}
+@utility form-checkbox {
+  /* Checkbox */
+  @apply w-5 h-5;
+  @apply rounded-sm text-primary dark:text-primary-dark;
+  @apply bg-base-200/50 dark:bg-base-300-dark/50;
+  @apply border-base-300 dark:border-base-300-dark;
+  @apply shadow-xs;
+  @apply focus:ring-2 focus:ring-primary/50 dark:focus:ring-primary-dark/50 focus:ring-offset-0;
+}
+@utility form-radio {
+  /* Radio Button */
+  @apply w-5 h-5;
+  @apply rounded-full text-primary dark:text-primary-dark;
+  @apply bg-base-200/50 dark:bg-base-300-dark/50;
+  @apply border-base-300 dark:border-base-300-dark;
+  @apply shadow-xs;
+  @apply focus:ring-2 focus:ring-primary/50 dark:focus:ring-primary-dark/50 focus:ring-offset-0;
+}
+@utility form-label {
+  /* Form Label */
+  @apply block mb-2 text-sm font-medium text-base-content dark:text-base-content-dark;
+}
+
+/* ============================================
+ LAYER UTILITIES
+ (Jika ada utility kustom, bisa ditambahkan di sini)
+============================================
+*/
+@utility no-scrollbar {
+  /* Utility untuk horizontal scrollbar yang rapi */
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none; /* IE dan Edge */
+  scrollbar-width: none; /* Firefox */
+}
 
 /* ============================================
  LAYER BASE
@@ -40,167 +200,10 @@
 ============================================
 */
 @layer components {
-  /* Komponen Tombol (Button) */
-  .btn {
-    @apply inline-flex items-center justify-center px-5 py-3;
-    @apply font-semibold text-center tracking-wide;
-    @apply rounded-md shadow-sm;
-    @apply transition-all duration-200 ease-in-out;
-    @apply focus:outline-none focus:ring-2 focus:ring-offset-2;
-    @apply dark:focus:ring-offset-base-100-dark;
-  }
-
-  .btn-primary {
-    @apply bg-primary text-primary-content;
-    @apply hover:bg-primary/90 dark:hover:bg-primary-dark/90; /* Sintaks v3 */
-    @apply focus:ring-primary dark:focus:ring-primary-dark;
-  }
-
-  .btn-secondary {
-    @apply bg-secondary text-secondary-content;
-    @apply hover:bg-secondary/90 dark:hover:bg-secondary-dark/90;
-    @apply focus:ring-secondary dark:focus:ring-secondary-dark;
-  }
-
-  .btn-outline {
-    @apply bg-transparent border border-primary text-primary;
-    @apply hover:bg-primary hover:text-primary-content;
-    @apply dark:border-primary-dark dark:text-primary-dark;
-    @apply dark:hover:bg-primary-dark dark:hover:text-primary-content;
-    @apply focus:ring-primary dark:focus:ring-primary-dark;
-  }
-  
-  .btn-outline-white {
-    @apply bg-transparent border border-white text-white;
-    @apply hover:bg-white hover:text-base-content;
-    @apply focus:ring-white;
-  }
-
-  .btn-ghost {
-    @apply bg-transparent text-base-content dark:text-base-content-dark;
-    @apply hover:bg-base-200 dark:hover:bg-base-200-dark;
-    @apply focus:ring-primary dark:focus:ring-primary-dark;
-  }
-  
-  .btn-icon {
-    @apply p-2 rounded-full;
-  }
-
-  /* Komponen Card */
-  .card {
-    @apply bg-base-100 dark:bg-base-200-dark;
-    @apply rounded-lg shadow-lg overflow-hidden;
-    @apply transition-all duration-300;
-  }
-  .card-body {
-    @apply p-6;
-  }
-  .card-title {
-    @apply text-xl font-serif font-bold mb-2;
-  }
-
-  /* Komponen Badge */
-  .badge {
-    @apply inline-block px-3 py-1 text-xs font-semibold rounded-full;
-  }
-  .badge-primary {
-    @apply bg-primary/20 text-primary-dark dark:bg-primary-dark/30 dark:text-primary-dark;
-  }
-  .badge-accent {
-    @apply bg-accent text-accent-content;
-  }
-
-  /* Komponen Modal (untuk Alpine.js) */
-  .modal-backdrop {
-    @apply fixed inset-0 z-40 bg-black/50 backdrop-blur-sm; /* Sintaks v3 */
-  }
-  .modal-box {
-    @apply fixed z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2;
-    @apply w-11/12 max-w-lg p-6;
-    @apply bg-base-100 dark:bg-base-200-dark rounded-lg shadow-xl;
-  }
-
-  /* Komponen Dropdown (untuk Alpine.js) */
-  .dropdown-content {
-    @apply absolute right-0 mt-2 w-56;
-    @apply bg-base-100 dark:bg-base-200-dark rounded-md shadow-lg;
-    @apply ring-1 ring-black ring-opacity-5;
-    @apply z-30;
-  }
-  .dropdown-item {
-    @apply block w-full px-4 py-2 text-sm text-left;
-    @apply text-base-content dark:text-base-content-dark;
-    @apply hover:bg-base-200 dark:hover:bg-base-300-dark;
-  }
-
-  /* ---------------------------------
-   Kustomisasi Elemen Form
-  ---------------------------------
-  */
-  
-  /* Input Teks, Email, Search, Password, dll. */
-  .form-input {
-    @apply w-full px-4 py-2;
-    @apply bg-base-200/50 dark:bg-base-300-dark/50;
-    @apply border border-base-300 dark:border-base-300-dark;
-    @apply rounded-md shadow-sm;
-    @apply text-base-content dark:text-base-content-dark;
-    @apply placeholder:text-base-content-secondary/70 dark:placeholder:text-base-content-secondary-dark/70;
-    @apply transition duration-200 ease-in-out;
-    @apply focus:border-primary dark:focus:border-primary-dark;
-    @apply focus:ring-2 focus:ring-primary/50 dark:focus:ring-primary-dark/50;
-  }
   
   /* Mengganti kelas .form-input bawaan @tailwindcss/forms */
   [type='text'], [type='email'], [type='url'], [type='password'], [type='number'], [type='date'], [type='datetime-local'], [type='month'], [type='search'], [type='tel'], [type='time'], [type='week'], [multiple], textarea, select {
     @apply form-input;
-  }
-
-  /* Select Box */
-  .form-select {
-    @apply form-input;
-    @apply pr-10; /* Ruang untuk ikon panah */
-  }
-  
-  /* Checkbox */
-  .form-checkbox {
-    @apply w-5 h-5;
-    @apply rounded text-primary dark:text-primary-dark;
-    @apply bg-base-200/50 dark:bg-base-300-dark/50;
-    @apply border-base-300 dark:border-base-300-dark;
-    @apply shadow-sm;
-    @apply focus:ring-2 focus:ring-primary/50 dark:focus:ring-primary-dark/50 focus:ring-offset-0;
-  }
-  
-  /* Radio Button */
-  .form-radio {
-    @apply w-5 h-5;
-    @apply rounded-full text-primary dark:text-primary-dark;
-    @apply bg-base-200/50 dark:bg-base-300-dark/50;
-    @apply border-base-300 dark:border-base-300-dark;
-    @apply shadow-sm;
-    @apply focus:ring-2 focus:ring-primary/50 dark:focus:ring-primary-dark/50 focus:ring-offset-0;
-  }
-  
-  /* Form Label */
-  .form-label {
-    @apply block mb-2 text-sm font-medium text-base-content dark:text-base-content-dark;
-  }
-}
-
-/* ============================================
- LAYER UTILITIES
- (Jika ada utility kustom, bisa ditambahkan di sini)
-============================================
-*/
-@layer utilities {
-  /* Utility untuk horizontal scrollbar yang rapi */
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-  .no-scrollbar {
-    -ms-overflow-style: none; /* IE dan Edge */
-    scrollbar-width: none; /* Firefox */
   }
 }
 
